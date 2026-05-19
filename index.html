@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Polizia di Stato - Home</title>
+    <title>Chi Siamo - Polizia IPRP</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -16,23 +16,20 @@
             theme: {
                 extend: {
                     fontFamily: { primary: ['Syne', 'sans-serif'], secondary: ['Montserrat', 'sans-serif'] },
-                    colors: { dark: '#060606', accent: '#2563eb', gold: '#d4af37' }
+                    colors: { dark: '#060606', accent: '#2563eb', warning: '#eab308' }
                 }
             }
         }
     </script>
 
     <style>
-        body { background-color: #060606; color: #fff; font-family: 'Montserrat', sans-serif; overflow-x: hidden; }
-        html.lenis, html.lenis body { height: auto; width: 100vw; }
-        .lenis.lenis-smooth { scroll-behavior: auto !important; }
-        .lenis.lenis-stopped { overflow: hidden; }
+        body { background-color: #060606; color: #fff; font-family: 'Montserrat', sans-serif; overflow: hidden; }
         ::selection { background-color: rgba(37, 99, 235, 0.3); }
 
         .preloader { position: fixed; inset: 0; background: #060606; z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center; }
         .preloader img { width: 130px; opacity: 0; transform: scale(0.8); filter: drop-shadow(0 0 20px rgba(37,99,235,0.3)); }
-        
-        .nav-container { background: rgba(15, 15, 15, 0.65); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 10px 40px rgba(0,0,0,0.6); }
+
+        .nav-container { background: rgba(15, 15, 15, 0.65); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 10px 40px rgba(0,0,0,0.6); }
         .nav-links-wrapper { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 999px; padding: 4px; }
         .nav-link { padding: 8px 20px; border-radius: 999px; transition: 0.3s ease; color: #94a3b8; font-size: 0.9rem; }
         .nav-link:hover { color: white; background: rgba(255, 255, 255, 0.05); }
@@ -44,13 +41,25 @@
         .dropdown-menu a { padding: 12px 16px; border-radius: 10px; color: #94a3b8; transition: 0.2s; display: flex; align-items: center; gap: 12px; font-size: 0.9rem; }
         .dropdown-menu a:hover { background: rgba(255, 255, 255, 0.08); color: white; }
 
-        .glass-card { background: rgba(20, 22, 28, 0.4); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 24px; overflow: hidden; backdrop-filter: blur(12px); transition: 0.4s ease; }
-        .glass-card:hover { transform: translateY(-8px); border-color: var(--accent-blue); box-shadow: 0 15px 40px rgba(37, 99, 235, 0.15); background: rgba(20, 22, 28, 0.7); }
+        .timer-box { background: rgba(20, 22, 28, 0.6); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 15px 20px; text-align: center; backdrop-filter: blur(15px); min-width: 100px; box-shadow: 0 10px 20px rgba(0,0,0,0.4); transition: 0.3s; }
         
-        .btn-primary { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: white; padding: 12px 32px; border-radius: 999px; font-family: 'Syne', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3); display: inline-flex; align-items: center; gap: 10px; font-size: 0.9rem;}
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 15px 35px rgba(37, 99, 235, 0.5); }
-
+        /* FONT DEL TIMER IDENTICO A SEZIONE IN ARRIVO */
+        .timer-number { 
+            font-family: 'Syne', sans-serif; 
+            font-size: 2.8rem; 
+            font-weight: 800; /* ExtraBold come il titolo */
+            color: white; 
+            line-height: 1; 
+            letter-spacing: -0.05em; /* Spaziatura stretta come il titolo */
+            text-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            display: block;
+        }
+        
+        .timer-label { font-size: 0.75rem; text-transform: uppercase; color: #94a3b8; font-weight: 700; letter-spacing: 1px; margin-top: 8px; display: block; }
+        
         .gs-reveal { visibility: hidden; }
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-12px); } 100% { transform: translateY(0px); } }
+        .icon-float { animation: float 3.5s ease-in-out infinite; }
     </style>
 </head>
 <body class="antialiased">
@@ -61,17 +70,17 @@
 
     <div id="navbar" class="fixed top-6 left-1/2 -translate-x-1/2 w-[95%] max-w-[1200px] z-50 gs-reveal opacity-0">
         <nav class="nav-container rounded-full px-4 py-3 flex items-center justify-between">
-            <a href="/" class="flex items-center gap-3 ml-2 hover:opacity-80 transition duration-300">
+            <a href="/" class="flex items-center gap-3 ml-2 hover:opacity-80 transition">
                 <img src="https://i.imgur.com/SUM8B5x.png" alt="Logo" class="h-7">
                 <span class="font-primary font-bold text-base tracking-wide uppercase text-white hidden sm:block">IPRP</span>
             </a>
             
             <div class="hidden lg:flex items-center nav-links-wrapper font-secondary font-semibold">
-                <a href="/" class="nav-link active">Home</a>
+                <a href="/" class="nav-link">Home</a>
                 <a href="/notizie" class="nav-link">Notizie</a>
                 
                 <div class="dropdown">
-                    <a class="nav-link flex items-center gap-1">Chi Siamo <i class="fas fa-chevron-down text-[10px]"></i></a>
+                    <a class="nav-link active flex items-center gap-1">Chi Siamo <i class="fas fa-chevron-down text-[10px]"></i></a>
                     <div class="dropdown-menu">
                         <a href="/chi-siamo/dirigenza"><i class="fas fa-user-tie w-4 text-center"></i> La Dirigenza</a>
                         <a href="/chi-siamo/storia"><i class="fas fa-book w-4 text-center"></i> Storia</a>
@@ -94,112 +103,63 @@
         <div class="absolute inset-0 bg-gradient-to-b from-transparent via-dark/80 to-dark"></div>
     </div>
 
-    <section class="relative h-screen flex flex-col items-center justify-center text-center px-4 overflow-hidden hero z-10">
-        <div class="relative z-10 w-full flex flex-col items-center mt-20">
-            <img src="https://i.imgur.com/gRzOXM3.png" class="max-w-[110px] mb-8 hero-item gs-reveal filter drop-shadow-2xl" alt="PDS" />
+    <main class="h-screen w-full flex flex-col items-center justify-center relative px-6 z-10">
+        <div class="relative z-10 flex flex-col items-center text-center mt-6">
             
-            <span class="hero-item gs-reveal text-accent font-secondary font-bold tracking-[0.2em] uppercase text-xs mb-6 border border-accent/20 bg-black/40 px-5 py-2 rounded-full backdrop-blur-md">
-                Sub Lege Libertas
-            </span>
-
-            <h1 class="hero-item gs-reveal font-primary text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-tight whitespace-nowrap drop-shadow-lg">
-                POLIZIA DI STATO
+            <i class="fa-solid fa-person-digging text-6xl text-warning mb-6 icon-float drop-shadow-[0_0_20px_rgba(234,179,8,0.5)] gs-reveal page-anim"></i>
+            
+            <h1 class="gs-reveal page-anim font-primary text-4xl md:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight mb-4 leading-none">
+                SEZIONE <span class="text-warning">IN ARRIVO</span>
             </h1>
-            
-            <p class="hero-item gs-reveal text-neutral-300 font-secondary text-base max-w-lg leading-relaxed mb-10 text-balance">
-                Garantiamo l'ordine pubblico e la sicurezza del cittadino. Esplora i nostri servizi o partecipa al bando di concorso.
+            <p class="gs-reveal page-anim text-neutral-400 font-secondary text-base md:text-lg max-w-2xl leading-relaxed mb-10">
+                Stiamo ultimando i lavori su questa sezione del portale. I nuovi contenuti operativi (Dirigenza, Storia, Qualifiche) saranno disponibili tra:
             </p>
-            
-            <div class="hero-item gs-reveal flex gap-4">
-                <a href="#servizi" class="btn-primary">
-                    Esplora Servizi <i class="fas fa-arrow-down ml-1"></i>
-                </a>
+
+            <div class="flex flex-wrap justify-center gap-3 md:gap-4 gs-reveal page-anim">
+                <div class="timer-box"><span class="timer-number" id="days">00</span><span class="timer-label">Giorni</span></div>
+                <div class="timer-box"><span class="timer-number" id="hours">00</span><span class="timer-label">Ore</span></div>
+                <div class="timer-box"><span class="timer-number" id="minutes">00</span><span class="timer-label">Minuti</span></div>
+                <div class="timer-box"><span class="timer-number" id="seconds">00</span><span class="timer-label">Secondi</span></div>
             </div>
+
+            <a href="/" class="mt-12 text-neutral-500 hover:text-white transition font-bold uppercase tracking-wider text-xs gs-reveal page-anim flex items-center gap-2">
+                <i class="fas fa-arrow-left"></i> Torna alla Home
+            </a>
         </div>
-    </section>
-
-    <section id="servizi" class="py-32 max-w-[1400px] mx-auto px-6 relative z-10">
-        <div class="text-center mb-16 gs-header gs-reveal">
-            <h2 class="font-primary text-3xl lg:text-4xl font-bold uppercase tracking-tight">I Nostri <span class="text-accent">Servizi</span></h2>
-            <p class="text-neutral-400 mt-4 text-base">Seleziona l'area di tuo interesse per procedere.</p>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 gs-grid">
-            
-            <div class="glass-card !p-0 gs-card gs-reveal flex flex-col">
-                <img src="https://images.unsplash.com/photo-1541888062839-866415951806?auto=format&fit=crop&w=500&q=80" class="w-full h-48 object-cover opacity-60 hover:opacity-100 transition-opacity" />
-                <div class="p-8 flex flex-col flex-grow">
-                    <h3 class="font-primary text-xl font-bold text-accent mb-3">Ufficio URP</h3>
-                    <p class="text-sm text-neutral-400 mb-6 flex-grow leading-relaxed">Relazioni col pubblico. Supporto, informazioni e assistenza diretta al cittadino.</p>
-                    <a href="/chi-siamo" class="text-xs font-bold text-white hover:text-accent transition uppercase tracking-wide">Dettagli <i class="fas fa-arrow-right ml-1"></i></a>
-                </div>
-            </div>
-
-            <div class="glass-card !p-0 gs-card gs-reveal flex flex-col">
-                <img src="https://images.unsplash.com/photo-1595590424283-b8f1784cb2c8?auto=format&fit=crop&w=500&q=80" class="w-full h-48 object-cover opacity-60 hover:opacity-100 transition-opacity" />
-                <div class="p-8 flex flex-col flex-grow">
-                    <h3 class="font-primary text-xl font-bold text-accent mb-3">Porto D'Armi</h3>
-                    <p class="text-sm text-neutral-400 mb-6 flex-grow leading-relaxed">Gestione licenze, modulistica e requisiti necessari per il rilascio o rinnovo.</p>
-                    <a href="/prenotazioni" class="text-xs font-bold text-white hover:text-accent transition uppercase tracking-wide">Richiedi <i class="fas fa-arrow-right ml-1"></i></a>
-                </div>
-            </div>
-
-            <div class="glass-card !p-0 gs-card gs-reveal flex flex-col">
-                <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=500&q=80" class="w-full h-48 object-cover opacity-60 hover:opacity-100 transition-opacity" />
-                <div class="p-8 flex flex-col flex-grow">
-                    <h3 class="font-primary text-xl font-bold text-accent mb-3">Denunce</h3>
-                    <p class="text-sm text-neutral-400 mb-6 flex-grow leading-relaxed">Prenota un appuntamento o scopri le differenze legali tra Denuncia e Querela.</p>
-                    <a href="/prenotazioni" class="text-xs font-bold text-white hover:text-accent transition uppercase tracking-wide">Prenota <i class="fas fa-arrow-right ml-1"></i></a>
-                </div>
-            </div>
-
-            <div class="glass-card !p-0 gs-card gs-reveal flex flex-col border-accent/40 bg-accent/5">
-                <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=500&q=80" class="w-full h-48 object-cover opacity-60 hover:opacity-100 transition-opacity filter grayscale hover:grayscale-0" />
-                <div class="p-8 flex flex-col flex-grow">
-                    <h3 class="font-primary text-xl font-bold text-white mb-3">Bando di Concorso</h3>
-                    <p class="text-sm text-neutral-400 mb-6 flex-grow leading-relaxed">La tua passione, la nostra forza. Invia la tua candidatura formale.</p>
-                    <a href="/concorso" class="text-xs font-bold text-accent hover:text-white transition uppercase tracking-wide">Candidati Ora <i class="fas fa-arrow-right ml-1"></i></a>
-                </div>
-            </div>
-
-        </div>
-    </section>
+    </main>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
-
     <script>
-        const lenis = new Lenis({ duration: 1.2, smooth: true });
-        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
-        requestAnimationFrame(raf);
-        gsap.registerPlugin(ScrollTrigger);
-
         window.addEventListener('load', () => {
-            const tl = gsap.timeline({
-                onComplete: () => {
-                    document.getElementById('preloader').style.display = 'none';
-                    initScrollAnimations();
-                }
-            });
+            const tl = gsap.timeline({ onComplete: () => { document.getElementById('preloader').style.display = 'none'; } });
+            tl.to("#preload-logo", { autoAlpha: 1, scale: 1, duration: 0.5, ease: "power2.out" })
+              .to("#preloader", { autoAlpha: 0, duration: 0.4, ease: "power2.inOut", delay: 0.2 })
+              .to("#navbar", { autoAlpha: 1, y: 0, duration: 0.6, ease: "power3.out" }, "-=0.2")
+              .fromTo(".page-anim", { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, stagger: 0.15, ease: "power2.out" }, "-=0.4");
 
-            tl.to("#preload-logo", { autoAlpha: 1, scale: 1, duration: 1, ease: "back.out(1.5)" })
-              .to("#preloader", { autoAlpha: 0, duration: 0.6, ease: "power2.inOut", delay: 0.4 })
-              .to("#navbar", { autoAlpha: 1, y: 0, duration: 0.8, ease: "power3.out" }, "-=0.4")
-              .fromTo(".hero-item", { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1, stagger: 0.15, ease: "back.out(1.2)" }, "-=0.6");
+            let countDownDate = localStorage.getItem('iprp_countdown_target');
+            if (!countDownDate) {
+                countDownDate = new Date().getTime() + (20 * 24 * 60 * 60 * 1000);
+                localStorage.setItem('iprp_countdown_target', countDownDate);
+            } else {
+                countDownDate = parseInt(countDownDate);
+            }
+
+            const timerInterval = setInterval(function() {
+                const now = new Date().getTime();
+                const distance = countDownDate - now;
+
+                if (distance < 0) {
+                    clearInterval(timerInterval);
+                    return;
+                }
+
+                document.getElementById("days").innerText = String(Math.floor(distance / (1000 * 60 * 60 * 24))).padStart(2, '0');
+                document.getElementById("hours").innerText = String(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+                document.getElementById("minutes").innerText = String(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+                document.getElementById("seconds").innerText = String(Math.floor((distance % (1000 * 60)) / 1000)).padStart(2, '0');
+            }, 1000);
         });
-
-        function initScrollAnimations() {
-            gsap.utils.toArray('.gs-header').forEach(elem => {
-                gsap.fromTo(elem, { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1, ease: "power3.out", scrollTrigger: { trigger: elem, start: "top 85%" }});
-            });
-
-            gsap.utils.toArray('.gs-grid').forEach(grid => {
-                const cards = grid.querySelectorAll('.gs-card');
-                if(cards.length > 0) {
-                    gsap.fromTo(cards, { y: 40, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, stagger: 0.15, ease: "back.out(1.2)", scrollTrigger: { trigger: grid, start: "top 80%" }});
-                }
-            });
-        }
     </script>
 </body>
 </html>
